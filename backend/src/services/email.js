@@ -9,7 +9,7 @@ export function layout({ title, body, cta, code }) {
   return `<!doctype html><html><body style="margin:0;background:#0b0907;font-family:Arial,Helvetica,sans-serif;color:#f4efe6">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#0b0907;padding:32px 12px"><tr><td align="center">
 <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#16110b;border:1px solid #3a2c14;border-radius:20px;padding:32px">
-<tr><td><img src="${config.logoUrl}" alt="SellerPush" height="40" style="display:block;margin-bottom:24px"/>
+<tr><td><img src="${config.logoUrl}" alt="SellerPush" width="140" height="48" style="display:block;width:140px;height:auto;max-width:140px;border:0;margin-bottom:24px"/>
 <h1 style="font-size:22px;margin:0 0 12px;color:#ffffff">${esc(title)}</h1>
 <div style="font-size:15px;line-height:1.6;color:#cfc6b6">${body}</div>
 ${code ? `<div style="margin:24px 0;padding:16px;border-radius:14px;background:#0b0907;border:1px solid #f0ac1c;text-align:center;font-size:32px;letter-spacing:10px;font-weight:bold;color:#ffd25c">${esc(code)}</div>` : ''}
