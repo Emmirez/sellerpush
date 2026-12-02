@@ -1,0 +1,20 @@
+# Dependencies and builds
+node_modules/
+dist/
+coverage/
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# Local data
+backend/uploads/
+backend/backups/
+logs/
+*.log
+
+# Old project ZIPs and OS files
+*.zip
+.DS_Store
+Thumbs.db

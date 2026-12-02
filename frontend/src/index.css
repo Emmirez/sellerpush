@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: dark; }
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  body { @apply bg-ink-900 font-sans text-sand-100 antialiased; min-height: 100dvh; }
+  /* Grid items may shrink below their content width, so wide content (tables, long select labels)
+     scrolls inside its own box instead of pushing the whole page sideways. min-w-* classes still override. */
+    :where(.grid) > * { min-width: 0; }
+  /* Nothing may push the page sideways on mobile. "clip" (not "hidden") keeps sticky headers and sidebars working. */
+  html, body { overflow-x: clip; max-width: 100%; }
+  [dir='rtl'] body { font-family: 'Cairo', Manrope, sans-serif; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { background: rgba(240, 172, 28, 0.35); }
+    input, select, textarea { font: inherit; }
+  /* iPhone/iPad: Safari zooms into any field under 16px. Keep typing fields at 16px or more on iOS only. */
+  @supports (-webkit-touch-callout: none) {
+    input:not([type='checkbox']):not([type='radio']), select, textarea { font-size: max(16px, 1em); }
+  }
+  /* No grey flash or rubber-band "bounce" behind the fixed header and bottom bar. */
+  html, body { overscroll-behavior-y: none; }
+  :focus-visible { outline: 2px solid #f0ac1c; outline-offset: 2px; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #2f2516; border-radius: 99px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-gold-500/15 bg-gradient-to-b from-ink-750 to-ink-800 shadow-card;
+  }
+  .card-pad { @apply p-5 sm:p-6; }
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-extrabold uppercase tracking-wide transition
+      active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-gold { @apply btn bg-gradient-to-b from-gold-300 to-gold-500 text-ink-900 shadow-gold hover:from-gold-200 hover:to-gold-400; }
+  .btn-outline { @apply btn border border-sand-100/20 text-sand-100 hover:border-gold-400/60 hover:text-gold-300; }
+  .btn-ghost { @apply btn text-sand-300 hover:bg-white/5 hover:text-sand-100; }
+  .btn-danger { @apply btn bg-loss/90 text-white hover:bg-loss; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .input {
+    @apply w-full rounded-xl border border-gold-500/20 bg-ink-900 px-4 py-3 text-sand-100 placeholder:text-sand-600
+      transition focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-500/20;
+  }
+  .label { @apply mb-1.5 block text-sm font-semibold text-sand-300; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider; }
+  .eyebrow { @apply flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-gold-400; }
+  .eyebrow::before { content: ''; @apply h-px w-6 bg-gold-400; }
+  .num { font-variant-numeric: tabular-nums; }
+  .skeleton { @apply rounded-lg bg-gradient-to-r from-ink-700 via-ink-600 to-ink-700 bg-[length:800px_100%] animate-shimmer; }
+  .table-base { @apply w-full text-left text-sm; }
+  .table-base th { @apply whitespace-nowrap border-b border-gold-500/10 px-4 py-3 text-xs font-bold uppercase tracking-wider text-sand-400; }
+  .table-base td { @apply whitespace-nowrap border-b border-white/5 px-4 py-3; }
+  [dir='rtl'] .table-base { @apply text-right; }
+  .gold-text { @apply bg-gradient-to-b from-gold-200 to-gold-500 bg-clip-text text-transparent; }
+  .glow-grid {
+    background-image: linear-gradient(rgba(240,172,28,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(240,172,28,0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+
+/* Busy buttons: any .btn showing a <Spinner> keeps full colour, shows only the spinner + "Processing…"
+   (or the button's data-busy-label, e.g. "Signing in…") and ignores clicks until the request finishes.
+   Icon-only buttons (p-0) just show the spinner. */
+.btn:has(.sp-busy) { opacity: 1 !important; cursor: progress; pointer-events: none; }
+.btn:has(.sp-busy):not(.p-0) { font-size: 0; gap: 0.5rem; }
+.btn:has(.sp-busy):not(.p-0) > *:not(.sp-busy) { display: none; }
+.btn:has(.sp-busy):not(.p-0)::after { content: 'Processing…'; font-size: 0.875rem; }
+.btn-sm:has(.sp-busy):not(.p-0)::after { font-size: 0.75rem; }
+:lang(fr) .btn:has(.sp-busy):not(.p-0)::after { content: 'Traitement…'; }
+:lang(de) .btn:has(.sp-busy):not(.p-0)::after { content: 'Wird verarbeitet…'; }
+:lang(es) .btn:has(.sp-busy):not(.p-0)::after { content: 'Procesando…'; }
+:lang(pt) .btn:has(.sp-busy):not(.p-0)::after { content: 'Processando…'; }
+:lang(ar) .btn:has(.sp-busy):not(.p-0)::after { content: 'جارٍ المعالجة…'; }
+:lang(nl) .btn:has(.sp-busy):not(.p-0)::after { content: 'Bezig…'; }
+:root .btn[data-busy-label]:has(.sp-busy):not(.p-0)::after { content: attr(data-busy-label); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }

@@ -1,0 +1,150 @@
+import { Router } from 'express';
+import { ah } from '../utils/errors.js';
+import { requireAuth, requireMember, requireNotRestricted, requireSecurity } from '../middleware/auth.js';
+import { upload, parseMultipartJson } from '../middleware/common.js';
+import * as auth from '../controllers/authController.js';
+import * as account from '../controllers/accountController.js';
+import * as money from '../controllers/moneyController.js';
+import * as camp from '../controllers/campaignController.js';
+import * as growth from '../controllers/growthController.js';
+import * as perf from '../controllers/performanceController.js';
+import * as support from '../controllers/supportController.js';
+import * as pub from '../controllers/publicController.js';
+import * as announce from '../controllers/announcementController.js';
+import adminRoutes from './admin.js';
+
+const r = Router();
+const mp = [upload.any(), parseMultipartJson];
+
+// ---- Public ----
+r.get('/public/status', ah(pub.status));
+r.get('/public/content', ah(pub.content));
+r.get('/public/legal/:slug', ah(pub.legal));
+r.get('/public/currencies', ah(pub.publicCurrencies));
+r.get('/public/market-ticker', ah(pub.marketTickerRates));
+r.post('/public/contact', ah(pub.contact));
+r.post('/public/analytics', ah(pub.analytics));
+r.post('/monitoring/client-errors', ah(pub.clientError));
+r.get('/files/private', ah(pub.privateFile));
+
+// ---- Auth ----
+r.get('/auth/username-available', ah(auth.usernameAvailable));
+r.post('/auth/register', ah(auth.register));
+r.post('/auth/verify-email', ah(auth.verifyEmail));
+r.post('/auth/resend-verification', ah(auth.resendVerification));
+r.post('/auth/login', ah(auth.login));
+r.post('/auth/verify-device', ah(auth.verifyDevice));
+r.post('/auth/resend-device-code', ah(auth.resendDeviceCode));
+r.post('/auth/remove-device', ah(auth.removeDeviceAtLimit));
+r.post('/auth/logout', ah(auth.logout));
+r.get('/auth/me', ah(auth.me));
+r.post('/auth/forgot-password', ah(auth.forgotPassword));
+r.post('/auth/reset-password', ah(auth.resetPassword));
+r.post('/auth/2fa/setup', requireAuth, ah(auth.twoFactorSetup));
+r.post('/auth/2fa/enable', requireAuth, ah(auth.twoFactorEnable));
+r.post('/auth/2fa/recovery-codes', requireAuth, ah(auth.regenerateRecoveryCodes));
+r.post('/auth/2fa/disable', requireAuth, ah(auth.twoFactorDisable));
+
+// ---- Account (any signed-in user) ----
+r.patch('/account/preferences', requireAuth, ah(account.updatePreferences));
+r.post('/account/avatar', requireAuth, ...mp, ah(account.uploadAvatar));
+r.delete('/account/avatar', requireAuth, ah(account.removeAvatar));
+r.post('/account/password', requireAuth, ah(account.changePassword));
+r.post('/account/email/start', requireAuth, requireSecurity, ah(account.startEmailChange));
+r.post('/account/email/confirm', requireAuth, ah(account.confirmEmailChange));
+r.post('/account/phone/start', requireAuth, ah(account.startPhoneChange));
+r.post('/account/phone/confirm', requireAuth, ah(account.confirmPhoneChange));
+r.get('/account/devices', requireAuth, ah(account.listDevices));
+r.delete('/account/devices/:id', requireAuth, ah(account.removeDevice));
+r.get('/currencies', requireAuth, ah(money.currencies));
+r.get('/notifications', requireAuth, ah(support.listNotifications));
+r.get('/notifications/unread-count', requireAuth, ah(support.unreadCount));
+r.post('/notifications/read', requireAuth, ah(support.markRead));
+r.post('/notifications/push-subscriptions', requireAuth, ah(account.pushSubscribe));
+
+// ---- Member-only ----
+const m = Router();
+m.use(requireMember);
+m.patch('/account/username', ah(account.changeUsername));
+m.patch('/account/profile-visibility', ah(account.setProfileVisibility));
+m.post('/account/deactivate', ah(account.deactivate));
+m.post('/account/deletion-request', requireSecurity, ah(account.requestDeletion));
+m.get('/account/warnings', ah(account.activeWarnings));
+m.get('/account/blocks', ah(account.listBlocks));
+m.post('/account/blocks', ah(account.block));
+m.delete('/account/blocks/:userId', ah(account.unblock));
+m.get('/profiles/:username', ah(account.publicProfile));
+m.post('/profiles/:username/report-avatar', ah(account.reportAvatar));
+m.get('/reports', ah(account.listReports));
+m.post('/reports', ...mp, ah(account.createReport));
+m.delete('/reports/:id', ah(account.hideReport));
+
+m.get('/wallet', ah(money.wallet));
+m.get('/dashboard/summary', ah(camp.summary));
+m.get('/deposits/overview', ah(money.depositOverview));
+m.post('/deposits', requireNotRestricted('block_deposits'), ah(money.createDeposit));
+m.post('/deposits/:id/evidence', requireNotRestricted('block_deposits'), ...mp, ah(money.depositEvidence));
+m.post('/deposits/:id/cancel', ah(money.cancelDeposit));
+m.get('/withdrawals/options', ah(money.withdrawalOptions));
+m.post('/withdrawals/quote', ah(money.withdrawalQuote));
+m.post('/withdrawals', requireNotRestricted('block_withdrawals'), requireSecurity, ah(money.createWithdrawal));
+m.post('/withdrawals/:id/cancel', ah(money.cancelWithdrawal));
+m.get('/transfers/recipient', ah(money.recipient));
+m.post('/transfers/quote', ah(money.transferQuote));
+m.post('/transfers', requireNotRestricted('block_transfers'), requireSecurity, ah(money.createTransfer));
+m.get('/transactions', ah(money.allTransactions));
+m.get('/transactions/:id', ah(money.transactionDetail));
+m.get('/history/:kind', ah(money.history));
+m.post('/history/hide', ah(money.hide));
+m.post('/history/restore', ah(money.restore));
+m.post('/history/clear-deleted', ah(money.clearDeleted));
+m.get('/disputes', ah(money.listDisputes));
+m.post('/disputes', ...mp, ah(money.createDispute));
+m.delete('/disputes/:id', ah(money.hideDispute));
+
+m.get('/campaigns/meta', ah(camp.meta));
+m.get('/campaigns', ah(camp.list));
+m.get('/campaigns/:id', ah(camp.detail));
+m.post('/campaigns/:id/quote', ah(camp.quote));
+m.post('/campaigns/:id/invest', requireNotRestricted('block_investments'), requireSecurity, ah(camp.invest));
+m.get('/investments/:id', ah(money.investmentDetail));
+m.post('/investments/:id/cancel', ah(camp.cancelInvestment));
+m.get('/watchlist', ah(camp.watchlist));
+m.post('/watchlist/:id', ah(camp.watch));
+m.delete('/watchlist/:id', ah(camp.unwatch));
+m.patch('/watchlist/:id', ah(camp.watchAlerts));
+
+m.get('/referrals/summary', ah(growth.summary));
+m.post('/referrals/terms/accept', ah(growth.acceptTerms));
+m.get('/referrals/badges', ah(growth.badges));
+m.post('/referrals/transfer', requireNotRestricted('block_referral_transfers'), requireSecurity, ah(growth.transferReferral));
+m.get('/seller-tools/access', ah(growth.access));
+m.get('/performance', ah(perf.performanceList));
+m.get('/performance/:id', ah(perf.performanceDetail));
+m.get('/seller-tools/plans', ah(growth.plans));
+m.patch('/seller-tools/auto-renew', ah(growth.setAutoRenew));
+m.post('/seller-tools/subscribe', requireNotRestricted('block_upgrades'), requireSecurity, ah(growth.subscribe));
+m.get('/seller-tools/:dataset', ah(growth.listRecords));
+m.post('/seller-tools/:dataset', ah(growth.createRecord));
+m.patch('/seller-tools/:dataset/:id', ah(growth.updateRecord));
+m.delete('/seller-tools/:dataset/:id', ah(growth.deleteRecord));
+
+m.get('/kyc', ah(support.myKyc));
+m.post('/kyc', ...mp, ah(support.submitKyc));
+m.get('/support/status', ah(support.supportStatus));
+m.get('/support/chats', ah(support.listChats));
+m.get('/support/unread-count', ah(support.unreadChats));
+m.get('/announcements', ah(announce.list));
+m.post('/announcements/:id/dismiss', ah(announce.dismiss));
+m.post('/support/chats', ah(support.startChat));
+m.get('/support/chats/:id', ah(support.getChat));
+m.post('/support/chats/:id/messages', ...mp, ah(support.postMessage));
+m.post('/support/chats/:id/read', ah(support.markChatRead));
+m.get('/support/tickets', ah(support.listTickets));
+m.post('/support/tickets', ...mp, ah(support.createTicket));
+m.get('/support/tickets/:id', ah(support.getTicket));
+m.post('/support/tickets/:id/replies', ...mp, ah(support.replyTicket));
+
+r.use('/admin', adminRoutes);
+r.use(m);
+export default r;
