@@ -19,8 +19,7 @@
   @supports (-webkit-touch-callout: none) {
     input:not([type='checkbox']):not([type='radio']), select, textarea { font-size: max(16px, 1em); }
   }
-  /* No grey flash or rubber-band "bounce" behind the fixed header and bottom bar. */
-  html, body { overscroll-behavior-y: none; }
+ 
   :focus-visible { outline: 2px solid #f0ac1c; outline-offset: 2px; }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-thumb { background: #2f2516; border-radius: 99px; }

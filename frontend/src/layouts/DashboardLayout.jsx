@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, ChevronRight, MessageCircle, ShieldAlert } from 'lucide-react';
 import NavList from '../components/dashboard/nav/NavList.jsx';
@@ -116,11 +116,10 @@ export default function DashboardLayout() {
           <AnnouncementBanners />
           <AccountBanner />
           <PushBanner />
-          <AnimatePresence mode="wait">
-            <motion.div key={pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}>
-              <Suspense fallback={<PageLoader />}><Outlet /></Suspense>
-            </motion.div>
-          </AnimatePresence>
+          {/* Each page fades in on its own; no exit animation, so a page can never get stuck invisible */}
+          <motion.div key={pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }}>
+            <Suspense fallback={<PageLoader />}><Outlet /></Suspense>
+          </motion.div> 
         </main>
       </div>
 
