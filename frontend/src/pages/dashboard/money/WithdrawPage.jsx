@@ -40,6 +40,18 @@ export default function WithdrawPage() {
   const [err, setErr] = useState('');
   const [done, setDone] = useState(null);
   const idem = useRef(newKey());
+  const detailsRef = useRef(null);
+  const summaryRef = useRef(null);
+  // Smoothly bring a section into view (below the fixed header) once React has rendered it.
+  // onlyIfHidden: skip when it's already fully on screen (e.g. the sticky summary beside the form on desktop).
+  const scrollToRef = (ref, { onlyIfHidden = false } = {}) => setTimeout(() => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (onlyIfHidden && r.top >= 90 && r.bottom <= window.innerHeight) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80);
+  const pickMethod = (m) => { setMethod(m); scrollToRef(detailsRef); };
 
   const methods = data?.methods || [];
   const n = Number(amount);
@@ -53,7 +65,7 @@ export default function WithdrawPage() {
     setErr(''); setQuoting(true);
     // Short minimum delay so members see the fee being worked out before the summary appears.
     const wait = new Promise((r) => setTimeout(r, 1100));
-    try { const [q] = await Promise.all([api.post('/withdrawals/quote', { methodId: method._id, currency, amount: n }), wait]); setQuote(q); }
+    try { const [q] = await Promise.all([api.post('/withdrawals/quote', { methodId: method._id, currency, amount: n }), wait]); setQuote(q); scrollToRef(summaryRef, { onlyIfHidden: true }); }
     catch (e) { await wait; setErr(e.message); }
     finally { setQuoting(false); }
   };
@@ -118,7 +130,7 @@ export default function WithdrawPage() {
                 {methods.map((m) => {
                   
                   return (
-                    <button key={m._id} onClick={() => setMethod(m)} className={cn('rounded-2xl border p-4 text-start transition', method?._id === m._id ? 'border-gold-400 bg-gold-500/10' : 'border-white/10 bg-ink-900 hover:border-gold-500/40')}>
+                   <button key={m._id} onClick={() => pickMethod(m)}  className={cn('rounded-2xl border p-4 text-start transition', method?._id === m._id ? 'border-gold-400 bg-gold-500/10' : 'border-white/10 bg-ink-900 hover:border-gold-500/40')}>
                       <MethodMark m={m} /><p className="mt-2 font-bold">{m.name}</p>
                       <p className="flex items-center gap-1 text-xs text-sand-500"><Clock className="h-3 w-3" />{m.processingTime}</p>
                     </button>
@@ -127,8 +139,8 @@ export default function WithdrawPage() {
               </div>
             </section>
             {method && (
-              <section className="card card-pad space-y-4">
-                <h3 className="text-lg font-bold">2. {t('money.currency')} & {t('money.destination')}</h3>
+                          <section ref={detailsRef} className="card card-pad scroll-mt-28 space-y-4">
+                <h3 className="text-lg font-bold">2. {t('money.currency')} & {t('money.destination')}</h3>  
                 <div className="grid gap-3 sm:grid-cols-2">
                   <Select label={t('money.currency')} value={currency} onChange={(e) => setCurrency(e.target.value)} options={(method.currencies || []).map((c) => ({ value: c, label: c }))} />
                   {method.networks?.length > 0 && <Select label={t('withdraw.network')} value={network} onChange={(e) => setNetwork(e.target.value)} options={method.networks.map((c) => ({ value: c, label: c }))} />}
@@ -145,7 +157,7 @@ export default function WithdrawPage() {
             )}
           </div>
           <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-            <section className="card card-pad">
+                   <section ref={summaryRef} className="card card-pad scroll-mt-28">
               <h3 className="text-lg font-bold">{t('withdraw.summary')}</h3>
               {quote ? (
                 <>
