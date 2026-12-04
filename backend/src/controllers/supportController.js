@@ -93,11 +93,13 @@ export async function postMessage(req, res) {
   const text = String(req.body.text || '').trim().slice(0, 4000);
   const attachments = await storeFiles(filesOf(req, 'attachments'), { folder: 'chat', allowed: EVIDENCE_TYPES, isPrivate: true });
   if (!text && !attachments.length) throw badRequest('Type a message');
-  const m = await ChatMessage.create({ chat: chat._id, sender: req.user._id, senderRole: 'member', senderName: req.user.name, text, attachments });
+   const m = await ChatMessage.create({ chat: chat._id, sender: req.user._id, senderRole: 'member', senderName: req.user.name, text, attachments });
+  const firstUnread = !chat.unreadStaff; // alert admins once per batch of unread messages, not for every message
   chat.set({ lastMessage: text || 'Attachment', lastMessageAt: new Date(), unreadStaff: chat.unreadStaff + 1, status: chat.status === 'resolved' ? 'waiting' : chat.status });
   await chat.save();
   emitToChat(String(chat._id), 'chat:message', msgOut(m));
   emitToStaff('chat:activity', { _id: chat._id });
+  if (firstUnread) await notifyStaff(`New message from @${req.user.username}`, (text || 'Sent an attachment').slice(0, 140), `/admin/support?chat=${chat._id}`);
   res.status(201).json({ message: msgOut(m) });
 }
 

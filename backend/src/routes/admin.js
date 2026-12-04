@@ -6,6 +6,7 @@ import * as fin from '../controllers/admin/financeController.js';
 import * as camp from '../controllers/admin/campaignController.js';
 import * as campPerf from '../controllers/admin/campaignPerformanceController.js';
 import * as mem from '../controllers/admin/memberController.js';
+import * as memail from '../controllers/admin/memberEmailController.js';
 import * as sup from '../controllers/admin/supportController.js';
 import * as gro from '../controllers/admin/growthController.js';
 import * as sys from '../controllers/admin/systemController.js';
@@ -25,6 +26,9 @@ r.get('/overview', requirePerm('dashboard.view'), ah(fin.overview));
 r.get('/analytics', ah(sys.analytics));
 
 // Members
+r.get('/member-emails', requirePerm('members.manage'), ah(memail.list));
+r.post('/member-emails', requirePerm('members.manage'), ah(memail.send));
+r.delete('/member-emails/:id', requirePerm('members.manage'), ah(memail.remove));
 r.get('/members', requirePerm('members.view'), ah(mem.list));
 r.get('/members/:id', requirePerm('members.view'), ah(mem.get));
 r.get('/members/:id/transactions', requirePerm('members.view', 'finance.view'), ah(mem.memberTransactions));

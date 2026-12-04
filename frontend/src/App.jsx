@@ -47,6 +47,7 @@ const DisputesPage = L(() => import('./pages/dashboard/support/DisputesPage.jsx'
 const AdminLayout = L(() => import('./layouts/AdminLayout.jsx'));
 const AdminOverview = L(() => import('./pages/admin/AdminOverview.jsx'));
 const AdminMembers = L(() => import('./pages/admin/members/AdminMembers.jsx'));
+const AdminSendEmail = L(() => import('./pages/admin/members/AdminSendEmail.jsx'));
 const AdminMemberDetail = L(() => import('./pages/admin/members/AdminMemberDetail.jsx'));
 const AdminFinanceQueue = L(() => import('./pages/admin/finance/AdminFinanceQueue.jsx'));
 const AdminLedger = L(() => import('./pages/admin/finance/AdminLedger.jsx'));
@@ -137,6 +138,7 @@ export default function App() {
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminOverview />} />
               <Route path="members" element={<AdminMembers />} />
+              <Route path="emails" element={<AdminSendEmail />} />
               <Route path="members/:id" element={<AdminMemberDetail />} />
               <Route path="deposits" element={<AdminFinanceQueue kind="deposit" />} />
               <Route path="withdrawals" element={<AdminFinanceQueue kind="withdrawal" />} />

@@ -49,7 +49,7 @@ export async function sendEmail({ to, subject, title, body, cta, code, template 
     if (config.isTest) testOutbox.push({ to, subject, code, template });
     delivery.set({ status: 'sent', attempts: 1, sentAt: new Date(), lastError: 'console (dev)' });
     await delivery.save();
-    return;
+    return delivery;
   }
   try {
   await sendViaBrevo({ to, subject, html, replyTo });  
@@ -60,6 +60,7 @@ export async function sendEmail({ to, subject, title, body, cta, code, template 
     logger.error('Email failed', { to, template, message: err.message });
   }
   await delivery.save();
+  return delivery; // callers can check delivery.status ('sent' | 'failed')
 }
 
 export async function retryDelivery(delivery) {

@@ -69,7 +69,9 @@ export async function alertSuperAdmins(title, body, link) {
 export async function notifyStaff(title, body, link) {
   const staff = await User.find({ role: { $in: ['super_admin', 'admin'] }, status: 'active' });
   for (const a of staff) {
-    await Notification.create({ user: a._id, category: 'system', title, body, link });
+    const n = await Notification.create({ user: a._id, category: 'system', title, body, link });
+    emitToUser(a._id, 'notification', n); // admin bell updates straight away
     emitToUser(a._id, 'staff:attention', { link }); // refreshes the admin menu badges straight away
+    sendPush(a, { title, body, link }).catch(() => {}); // phone/desktop push, if this admin allowed notifications
   }
 }

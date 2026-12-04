@@ -13,6 +13,7 @@ import { useAdminCounts, COUNT_PATHS } from '../hooks/useAdminCounts.js';
 import CountBadge from '../components/ui/CountBadge.jsx';
 import AdminBottomNav from '../components/admin/AdminBottomNav.jsx';
 import BackLink from '../components/ui/BackLink.jsx';
+import AdminNotificationBell from '../components/admin/AdminNotificationBell.jsx';
 
 function Nav({ onNavigate }) {
   const { can, isSuper } = useAuth();
@@ -80,7 +81,8 @@ export default function AdminLayout() {
           <button className="rounded-xl border border-white/10 p-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Menu"><Menu className="h-5 w-5" /></button>
           <span className="flex items-center gap-2 text-sm text-sand-400"><ShieldCheck className="h-4 w-4 text-gold-400" />{role}</span>
           <div className="ms-auto flex items-center gap-3">
-          <BackLink to="/" className="hidden sm:inline-flex">Site</BackLink>  
+          <BackLink to="/" className="hidden sm:inline-flex">Site</BackLink>
+            <AdminNotificationBell />
             <Avatar src={user?.avatarUrl} name={user?.name} size={34} />
             <button className="btn-ghost btn-sm" onClick={signOut} aria-label="Log out"><LogOut className="h-4 w-4" /></button>
           </div>
