@@ -6,7 +6,7 @@ import {
 /** perm: required permission key ('super' = Super Admin only). The API enforces the same rules. */
 export const ADMIN_NAV = [
   { title: 'Overview', items: [{ to: '/admin', label: 'Dashboard', icon: Gauge, end: true, perm: 'dashboard.view' }, { to: '/admin/analytics', label: 'Analytics', icon: BarChart3, perm: 'analytics.view' }] },
-  { title: 'Members', items: { to: '/admin/members', label: 'Members', icon: Users, perm: 'members.view' }, { to: '/admin/emails', label: 'Send email', icon: Mail, perm: 'members.manage' }, { to: '/admin/kyc', label: 'KYC reviews', icon: BadgeCheck, perm: 'super' }, { to: '/admin/kyc/access-history', label: 'KYC access history', icon: FileClock, perm: 'super' }] },
+  { title: 'Members', items: [{ to: '/admin/members', label: 'Members', icon: Users, perm: 'members.view' }, { to: '/admin/emails', label: 'Send email', icon: Mail, perm: 'members.manage' }, { to: '/admin/kyc', label: 'KYC reviews', icon: BadgeCheck, perm: 'super' }, { to: '/admin/kyc/access-history', label: 'KYC access history', icon: FileClock, perm: 'super' }] },
   {
     title: 'Finance',
     items: [
