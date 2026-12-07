@@ -77,7 +77,7 @@ describe('i18n', () => {
     const flat = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? flat(v, `${p}${k}.`) : [[`${p}${k}`, v]]));
     const ph = (s) => [...String(s).matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]).sort().join(',');
     const en = Object.fromEntries(flat(i18n.getResourceBundle('en', 'translation')));
-    ['fr', 'de', 'es', 'pt', 'ar', 'nl'].forEach((l) => {
+    ['fr', 'de', 'es', 'pt', 'ar', 'nl', 'sv', 'no', 'da', 'fi', 'pl', 'cs', 'hu', 'ro', 'el', 'bg'].forEach((l) => {
       const tr = Object.fromEntries(flat(i18n.getResourceBundle(l, 'translation')));
       const missing = Object.keys(en).filter((k) => tr[k] === undefined);
       expect(missing, `${l} missing keys`).toEqual([]);
@@ -85,7 +85,7 @@ describe('i18n', () => {
       expect(wrong, `${l} placeholder mismatch`).toEqual([]);
     });
   });
-  it('all seven languages are registered', () => {
-    ['en', 'fr', 'de', 'es', 'pt', 'ar', 'nl'].forEach((l) => expect(i18n.hasResourceBundle(l, 'translation')).toBe(true));
+   it('all 17 languages are registered', () => {
+    ['en', 'fr', 'de', 'es', 'pt', 'ar', 'nl', 'sv', 'no', 'da', 'fi', 'pl', 'cs', 'hu', 'ro', 'el', 'bg'].forEach( (l) => expect(i18n.hasResourceBundle(l, 'translation')).toBe(true));
   });
 });

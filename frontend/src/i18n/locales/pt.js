@@ -692,8 +692,8 @@ export default {
       "i3Text": "O contrato exato que você aceita fica guardado para sempre, com condições, taxas e riscos explicados desde o início.",
       "i4Title": "Arrependimento em 48 horas",
       "i4Text": "Mudou de ideia? Cancele um investimento elegível em até 48 horas e receba todo o capital de volta.",
-      "i5Title": "Sete idiomas",
-      "i5Text": "Inglês, francês, alemão, espanhol, português, árabe e holandês, com suporte completo à escrita da direita para a esquerda.",
+      "i5Title": "17 idiomas",
+      "i5Text": "Inglês, francês, alemão, espanhol, português, árabe, holandês, sueco, norueguês, dinamarquês, finlandês, polonês, tcheco, húngaro, romeno, grego e búlgaro, com suporte completo à escrita da direita para a esquerda.",
       "i6Title": "Atendimento humano",
       "i6Text": "Chat ao vivo e tickets com pessoas de verdade para depósitos, saques e tudo o mais."
     },

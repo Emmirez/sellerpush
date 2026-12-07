@@ -20,7 +20,7 @@ import { notify } from '../services/notify.js';
 import { config } from '../config/env.js';
 import { flagReferralFraud } from '../services/referrals.js';
 
-const LANGS = ['en', 'fr', 'de', 'es', 'pt', 'ar', 'nl'];
+const LANGS = ['en', 'fr', 'de', 'es', 'pt', 'ar', 'nl', 'sv', 'no', 'da', 'fi', 'pl', 'cs', 'hu', 'ro', 'el', 'bg'];
 const MAX_DEVICES = 5;
 const LOCK_MS = 30 * 60 * 1000;
 

@@ -193,7 +193,7 @@ export default {
     "recoveryCode": "Recovery code",
     "perk1": "Every transaction on a permanent double-entry ledger",
     "perk2": "Authenticator 2FA and new-device verification",
-    "perk3": "Seven languages, USD and your local currency side by side",
+    "perk3": "Seventeen languages, USD and your local currency side by side",
     "invalidEmail": "Enter a valid email address",
     "passwordsMismatch": "Passwords do not match",
     "enterName": "Enter your full name",
@@ -684,8 +684,8 @@ export default {
       "i3Text": "The exact agreement you accept is stored permanently, with terms, fees and risks spelled out up front.",
       "i4Title": "48-hour cooling-off",
       "i4Text": "Changed your mind? Cancel an eligible investment within 48 hours for a full principal refund.",
-      "i5Title": "Seven languages",
-      "i5Text": "English, French, German, Spanish, Portuguese, Arabic and Dutch, with full right-to-left support.",
+      "i5Title": "17 languages",
+      "i5Text": "English, French, German, Spanish, Portuguese, Arabic, Dutch, Swedish, Norwegian, Danish, Finnish, Polish, Czech, Hungarian, Romanian, Greek and Bulgarian, with full right-to-left support.",
       "i6Title": "Human support",
       "i6Text": "Live chat and tickets with real people for deposits, withdrawals and anything else."
     },
@@ -883,11 +883,11 @@ export default {
       "risk": "Backing campaigns involves financial risk. Returns depend on actual sales performance and other business factors."
     },
       "escrow": {
-      "badge": "Demonstration · Coming soon",
+      "badge": "Sellerpush escrow",
       "title1": "SellerPush Escrow —",
       "title2": "How it works",
       "noticeLead": "Demonstration only.",
-      "noticeText": "SellerPush escrow is not active yet. Today, money you deposit stays in your SellerPush wallet and moves to the campaign when you back a push. It is not held in escrow.",
+      "noticeText": "SellerPush escrow is active.",
       "s1t": "Buyer & seller agree on the deal",
       "s1d": "Buyer and seller confirm the merchandise, quantity, agreed price, delivery terms and inspection period.",
       "s2t": "Backer funds the escrow",

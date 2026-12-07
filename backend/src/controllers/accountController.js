@@ -18,7 +18,7 @@ import { notify, notifyStaff } from '../services/notify.js';
 import { filesOf } from '../middleware/common.js';
 import { makeRef } from '../utils/helpers.js';
 
-const LANGS = ['en', 'fr', 'de', 'es', 'pt', 'ar', 'nl'];
+const LANGS = ['en', 'fr', 'de', 'es', 'pt', 'ar', 'nl', 'sv', 'no', 'da', 'fi', 'pl', 'cs', 'hu', 'ro', 'el', 'bg'];
 
 export async function updatePreferences(req, res) {
   const b = req.body || {};

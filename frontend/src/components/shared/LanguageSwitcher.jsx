@@ -33,7 +33,7 @@ export default function LanguageSwitcher({ compact = false }) {
         <span className={compact ? 'hidden sm:inline' : ''}>{current.native}</span>
       </button>
       {open && (
-        <ul role="listbox" className="absolute end-0 z-50 mt-2 w-48 overflow-hidden rounded-2xl border border-gold-500/20 bg-ink-800 py-1 shadow-card">
+        <ul role="listbox" className="absolute end-0 z-50 mt-2 max-h-[min(70vh,26rem)] w-52 overflow-y-auto overscroll-contain rounded-2xl border border-gold-500/20 bg-ink-800 py-1 shadow-card">
           {LANGUAGES.map((l) => (
             <li key={l.code}>
               <button role="option" aria-selected={l.code === current.code} onClick={() => choose(l.code)}

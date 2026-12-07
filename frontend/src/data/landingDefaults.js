@@ -48,7 +48,7 @@ export const DEFAULT_CONTENT = {
       { icon: 'ShieldCheck', title: 'Account security', text: 'Authenticator-based 2FA, new-device verification and confirmation on every sensitive action.' },
       { icon: 'FileSignature', title: 'Clear agreements', text: 'The exact agreement you accept is stored permanently, with terms, fees and risks spelled out up front.' },
       { icon: 'Undo2', title: '48-hour cooling-off', text: 'Changed your mind? Cancel an eligible investment within 48 hours for a full principal refund.' },
-      { icon: 'Languages', title: 'Seven languages', text: 'English, French, German, Spanish, Portuguese, Arabic and Dutch, with full right-to-left support.' },
+      { icon: 'Languages', title: '17 languages', text: 'English, French, German, Spanish, Portuguese, Arabic, Dutch, Swedish, Norwegian, Danish, Finnish, Polish, Czech, Hungarian, Romanian, Greek and Bulgarian, with full right-to-left support.'  },
       { icon: 'Headset', title: 'Human support', text: 'Live chat and tickets with real people for deposits, withdrawals and anything else.' },
     ],
   },

@@ -17,6 +17,9 @@ const img = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=90
 
 /** Older default answers that were seeded by the API before the wording above; still treated as default text. */
 const LEGACY_EN = {
+  'content.faq.a2': [
+    'Expected returns depend on actual sales performance and other business factors, however your capital is protected. SellerPush wallet balances are independently escrow-protected and insured. Settlements are calculated from the campaign’s approved financial records.',
+  ],
   'content.faq.a4': ['Identity verification (KYC) is required before your first withdrawal.'],
   'content.faq.a5': ['Within 48 hours of confirming, eligible investments can be cancelled and your principal is returned. After that you can request cancellation for manual review.'],
 };
@@ -31,7 +34,7 @@ export function buildContent(t) {
         { icon: 'HandCoins', label: c('hero.statPaid'), prefix: '$', value: 370, suffix: 'm+' },
         { icon: 'TrendingUp', label: c('hero.statGrowth'), value: 67, suffix: '%' },
         { icon: 'LayoutGrid', label: c('hero.statCategories'), value: 30, suffix: '+' },
-        { icon: 'Languages', label: c('hero.statLanguages'), value: 7, suffix: '' },
+        { icon: 'Languages', label: c('hero.statLanguages'), value: 17, suffix: '' },
         { icon: 'Undo2', label: c('hero.statCoolingOff'), value: 48, suffix: 'h' },
       ],
     },
@@ -63,6 +66,15 @@ export const buildFaqs = (t) => [1, 2, 3, 4, 5, 6].map((n) => ({ q: t(`content.f
 const norm = (s) => String(s ?? '').replace(/\s+/g, ' ').replace(/[’']/g, "'").trim().toLowerCase();
 const same = (a, b) => b !== undefined && norm(a) === norm(b);
 
+/** Older English defaults (incl. wording we no longer use). CMS text equal to one of these is treated as default. */
+const LEGACY_DEFAULTS = [
+  'All investments involve risk. Expected returns depend on actual sales performance and other business factors, although your capital is protected. SellerPush wallet balances are independently escrow-protected and insured. Please read each campaign\'s agreement and risk disclosure before investing.',
+  'Investing involves risk.Expected returns depend on actual sales performance and other business factors, although your capital is protected. SellerPush wallet balances are independently escrow-protected and insured. Read each campaign’s agreement and risk disclosure before investing.',
+  'Follow what you backed, what is in escrow and what has been paid back, updated as sales are reconciled.',
+  'Seven languages',
+  'English, French, German, Spanish, Portuguese, Arabic and Dutch, with full right-to-left support.',
+].map(norm);
+
 /** Deep overlay: CMS values win unless they are empty or still the English default text. */
 export function overlay(cms, en, local) {
   if (cms === undefined || cms === null || cms === '') return local;
@@ -75,7 +87,8 @@ export function overlay(cms, en, local) {
     const keys = new Set([...Object.keys(local), ...Object.keys(cms)]);
     return Object.fromEntries([...keys].map((k) => [k, overlay(cms[k], en?.[k], local[k])]));
   }
-  if (typeof cms === 'string' && same(cms, en)) return local ?? cms;
+  if (typeof cms === 'string' && (same(cms, en) || LEGACY_DEFAULTS.includes(norm(cms)))) return local ?? cms;
+  if (typeof cms === 'number' && cms === 7 && en === 17) return local ?? en; // old "7 languages" stat
   return cms;
 }
 

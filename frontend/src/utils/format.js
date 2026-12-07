@@ -1,4 +1,5 @@
-const LOCALE_BY_LANG = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', pt: 'pt-PT', ar: 'ar', nl: 'nl-NL' };
+const LOCALE_BY_LANG = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', pt: 'pt-PT', ar: 'ar', nl: 'nl-NL',
+  sv: 'sv-SE', no: 'nb-NO', da: 'da-DK', fi: 'fi-FI', pl: 'pl-PL', cs: 'cs-CZ', hu: 'hu-HU', ro: 'ro-RO', el: 'el-GR', bg: 'bg-BG' };
 
 export const localeFor = (lang) => LOCALE_BY_LANG[lang] || 'en-US';
 

@@ -17,7 +17,8 @@ const COUNTRIES = [
   ['ae', 'UAE', 'AED'], ['sa', 'Saudi Arabia', 'SAR'], ['nl', 'Netherlands', 'EUR'], ['es', 'Spain', 'EUR'], ['it', 'Italy', 'EUR'], ['mx', 'Mexico', 'MXN'],
 ];
 const IMPORTANCE = [['-1', 'dash.importanceLow'], ['0', 'dash.importanceMedium'], ['1', 'dash.importanceHigh']];
-const TV_LOCALES = { en: 'en', fr: 'fr', de: 'de_DE', es: 'es', pt: 'br', ar: 'ar_AE', nl: 'nl_NL' };
+const TV_LOCALES = { en: 'en', fr: 'fr', de: 'de_DE', es: 'es', pt: 'br', ar: 'ar_AE', nl: 'nl_NL',
+  sv: 'sv_SE', no: 'no', da: 'da_DK', fi: 'en', pl: 'pl', cs: 'cs', hu: 'hu_HU', ro: 'ro', el: 'el', bg: 'en' };
 
 export default function EconomicCalendar() {
   const { t, i18n } = useTranslation();
