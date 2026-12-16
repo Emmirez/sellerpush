@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Bell, ChevronDown, LogOut, Menu, Settings, User } from 'lucide-react';
+import { ChevronDown, LogOut, Menu, Settings, User } from 'lucide-react';
 import LanguageSwitcher from '../../shared/LanguageSwitcher.jsx';
+import NotificationBell from './NotificationBell.jsx';
 import { Avatar } from '../../ui/Misc.jsx';
 import Logo from '../../ui/Logo.jsx';
 import { useAuth } from '../../../context/AuthContext.jsx';
@@ -27,10 +28,7 @@ export default function Topbar({ title, onMenu, unread = 0 }) {
         <h1 className="hidden font-display text-xl font-bold lg:block">{title}</h1>
         <div className="ms-auto flex items-center gap-2">
           <LanguageSwitcher compact />
-          <Link to="/dashboard/notifications" className="relative rounded-full border border-white/10 p-2.5 hover:border-gold-500/40" aria-label={t('nav.notifications')}>
-            <Bell className="h-5 w-5" />
-            {unread > 0 && <span className="absolute -end-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-gold-500 px-1 text-[10px] font-extrabold text-ink-900">{unread > 99 ? '99+' : unread}</span>}
-          </Link>
+          <NotificationBell unread={unread} />
           <div className="relative" ref={ref}>
             <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 rounded-full border border-white/10 p-1 pe-3 hover:border-gold-500/40" aria-haspopup="menu" aria-expanded={open}>
               <Avatar src={user?.avatarUrl} name={user?.name} size={32} />

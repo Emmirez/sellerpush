@@ -80,7 +80,7 @@ export default function TransactionDetail({ id, kind, onClose, onChanged }) {
                   </>
                 ) : (
                   <>
-                    <KV label={t('history.type')}>{kindLabel(r.kind, r.direction)}</KV>
+                    <KV label={t('history.type')}>{kindLabel(r.kind, r.direction, r.meta)}</KV>
                     <KV label={t('history.dateTime')}>{formatDateTime(r.createdAt, lang)}</KV>
                     <KV label={t('history.originalAmount')}>{r.originalAmount != null ? `${Number(r.originalAmount).toLocaleString()} ${r.originalCurrency}` : '—'}</KV>
                     <KV label={t('history.usdEquivalent')}><Money usd={r.amountUsd} /></KV>

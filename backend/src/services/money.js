@@ -317,7 +317,10 @@ export async function reverseTransaction(admin, { reference, reason, evidence = 
 }
 
 /** Formal wallet adjustment — balanced entries against the adjustments account. No notification is sent; it appears in the member's transaction history. */
-export async function walletAdjustment(admin, { member, wallet = 'available', direction, amount, reason, evidence = [] }) {
+export async function walletAdjustment(admin, { member, wallet = 'available', direction: type = 'credit', amount, reason, evidence = [] }) {
+  if (!['credit', 'debit', 'bonus'].includes(type)) throw badRequest('Choose credit, bonus or debit');
+  const direction = type === 'debit' ? 'debit' : 'credit';
+  const bonus = type === 'bonus';
   const cents = parseAmount(amount);
   if (!cents) throw badRequest('Enter a valid amount');
   if (!reason) throw badRequest('A reason is required');
@@ -326,9 +329,9 @@ export async function walletAdjustment(admin, { member, wallet = 'available', di
   if (!u) throw notFound('Member not found');
   const account = wallet === 'referral' ? 'member_referral' : 'member_available';
   const tx = await withTxn(async (session) => {
-    const t = new Transaction({ user: u._id, kind: 'adjustment', status: 'completed', reference: makeRef('ADJ'), direction, amountUsd: cents, netUsd: cents, description: direction === 'debit' ? 'Account debit' : 'Account credit', rejectionReason: undefined, evidence, processedBy: admin._id, processedAt: new Date(), meta: { wallet, reason } });
+    const t = new Transaction({ user: u._id, kind: 'adjustment', status: 'completed', reference: makeRef('ADJ'), direction, amountUsd: cents, netUsd: cents, description: bonus ? 'Account bonus' : direction === 'debit' ? 'Account debit' : 'Account credit', rejectionReason: undefined, evidence, processedBy: admin._id, processedAt: new Date(), meta: { wallet, reason, ...(bonus && { bonus: true }) } });
     const lines = direction === 'debit' ? move(cents, { account, owner: u._id }, { account: 'adjustments' }) : move(cents, { account: 'adjustments' }, { account, owner: u._id });
-    await postJournal({ lines, transaction: t, memo: `Adjustment: ${reason}`, by: admin._id }, session);
+    await postJournal({ lines, transaction: t, memo: `${bonus ? 'Bonus' : 'Adjustment'}: ${reason}`, by: admin._id }, session);
     await t.save(s(session));
     return t;
   });

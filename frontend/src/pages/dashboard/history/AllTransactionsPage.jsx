@@ -9,7 +9,7 @@ import { formatDateTime } from '../../../utils/format.js';
 
 const COLUMNS = [
   { key: 'reference', label: 'history.reference', render: (r) => <span className="font-mono text-xs">{r.reference}</span> },
-  { key: 'kind', label: 'history.type', render: (r) => kindLabel(r.kind, r.direction) },
+  { key: 'kind', label: 'history.type', render: (r) => kindLabel(r.kind, r.direction, r.meta) },
   { key: 'createdAt', label: 'history.date', render: (r, l) => formatDateTime(r.createdAt, l) },
   { key: 'description', label: 'history.description', render: (r) => <span className="text-sand-300">{txTitle(r) || '—'}</span> },
   { key: 'amount', label: 'history.amount', render: (r) => <Money usd={signedAmount(r)} signed /> },

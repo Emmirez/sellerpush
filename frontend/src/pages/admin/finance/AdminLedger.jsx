@@ -74,7 +74,7 @@ export default function AdminLedger() {
       {tab === 'recon' && <Reconciliation />}
       {tab === 'adjustments' && (
         <AdminTable endpoint="/admin/adjustments" refreshKey={rk} columns={[
-          { key: 'reference', label: 'Reference', render: (r) => <span className="font-mono text-xs">{r.reference}</span> }, { key: 'kind', label: 'Type' },
+          { key: 'reference', label: 'Reference', render: (r) => <span className="font-mono text-xs">{r.reference}</span> }, { key: 'kind', label: 'Type', render: (r) => (r.kind === 'reversal' ? 'Reversal' : r.meta?.bonus ? 'Bonus' : r.direction === 'debit' ? 'Debit' : 'Credit') },
           { key: 'member', label: 'Member', render: (r) => r.user?.username ? `@${r.user.username}` : '—' }, { key: 'amount', label: 'Amount', render: (r) => formatMoney(r.amountUsd) },
           { key: 'reason', label: 'Reason', wrap: true }, { key: 'by', label: 'By', render: (r) => r.processedBy?.name }, { key: 'createdAt', label: 'Date', render: (r) => formatDateTime(r.createdAt) },
         ]} />
@@ -82,7 +82,7 @@ export default function AdminLedger() {
       <AdminActionModal open={modal === 'adjust'} onClose={() => setModal(null)} title="Formal wallet adjustment" requirePassword endpoint="/admin/adjustments" onDone={() => setRk((k) => k + 1)}
         description="Posts balanced ledger entries. The member is not notified, but the adjustment appears in their transaction history. Balances can never be edited directly."
         fields={[{ key: 'member', label: 'Member', type: 'member', required: true }, { key: 'wallet', label: 'Wallet', type: 'select', options: [{ value: 'available', label: 'Available' }, { value: 'referral', label: 'Referral' }], default: 'available' },
-          { key: 'direction', label: 'Direction', type: 'select', options: [{ value: 'credit', label: 'Credit' }, { value: 'debit', label: 'Debit' }], default: 'credit' }, { key: 'amount', label: 'Amount (USD)', type: 'number', required: true },
+        { key: 'direction', label: 'Type', type: 'select', options: [{ value: 'credit', label: 'Credit' }, { value: 'bonus', label: 'Bonus' }, { value: 'debit', label: 'Debit' }], default: 'credit' } , { key: 'amount', label: 'Amount (USD)', type: 'number', required: true },
           { key: 'reason', label: 'Reason (internal, not shown to member)', type: 'textarea', required: true }, { key: 'evidence', label: 'Evidence', type: 'files' }]} />
       <AdminActionModal open={modal === 'reverse'} onClose={() => setModal(null)} title="Reverse a completed transaction" danger requirePassword endpoint="/admin/reversals" onDone={() => setRk((k) => k + 1)}
         description="Super Admin only. Creates mirror double-entry records; the original transaction is preserved. Affected members are notified in-app."

@@ -940,6 +940,7 @@ export default {
   },
   "notif": {
     "markAllRead": "Mark all read",
+    "viewAll": "View all notifications",
     "all": "All",
     "unread": "Unread",
     "warnings": "Account warnings",
@@ -1083,7 +1084,9 @@ export default {
     "debit": "Debit",
     "accountCredit": "Account credit",
     "accountDebit": "Account debit",
-    "creditDebit": "Credit / debit",
+    "creditDebit": "Credit / debit / bonus",
+    "bonus": "Bonus",
+    "accountBonus": "Account bonus",
     "deposit": "Deposit",
     "withdrawal": "Withdrawal",
     "investment": "Investment",

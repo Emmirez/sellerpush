@@ -20,14 +20,15 @@ export const KIND_LABELS = {
 };
 
 /** Values in KIND_LABELS are translation keys. */
-export const kindLabel = (k, direction) => {
+export const kindLabel = (k, direction, meta) => {
+  if (k === 'adjustment' && meta?.bonus) return i18n.t('kind.bonus');
   if (k === 'adjustment' && direction) return i18n.t(direction === 'debit' ? 'kind.debit' : 'kind.credit');
   return KIND_LABELS[k] ? i18n.t(KIND_LABELS[k]) : (k || '').replace(/_/g, ' ');
 };
 
 /** Line shown to the member for a transaction; admin credits/debits read "Account credit" / "Account debit". */
 export const txTitle = (tx) => (tx?.kind === 'adjustment'
-  ? i18n.t(tx.direction === 'debit' ? 'kind.accountDebit' : 'kind.accountCredit')
+  ? i18n.t(tx.meta?.bonus ? 'kind.accountBonus' : tx.direction === 'debit' ? 'kind.accountDebit' : 'kind.accountCredit')
   : tx?.description || kindLabel(tx?.kind));
 
 const OUTFLOW = new Set(['withdrawal', 'investment', 'transfer_out', 'subscription', 'fee']);
