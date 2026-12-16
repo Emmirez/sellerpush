@@ -335,6 +335,11 @@ export async function walletAdjustment(admin, { member, wallet = 'available', di
     await t.save(s(session));
     return t;
   });
+  const usd = `$${fromCents(cents).toFixed(2)}`;
+  const where = wallet === 'referral' ? 'referral wallet' : 'available balance';
+  const title = bonus ? 'Account bonus' : wallet === 'referral' ? (direction === 'debit' ? 'Referral debit' : 'Referral credit') : (direction === 'debit' ? 'Account debit' : 'Account credit');
+  const body = direction === 'debit' ? `${usd} has been deducted from your ${where}.` : `${usd} has been added to your ${where}.`;
+  await notify(u, { category: 'account', title, body, link: '/dashboard/transactions' });
   return tx;
 }
 
