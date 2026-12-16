@@ -5,7 +5,7 @@ import { useCurrency } from '../../../context/CurrencyContext.jsx';
 import { useToast } from '../../../context/ToastContext.jsx';
 import { PageHeader } from '../../../components/ui/Misc.jsx';
 import { Select } from '../../../components/ui/Field.jsx';
-import { LANGUAGES } from '../../../i18n/index.js';
+import { SITE_LANGUAGES, getSiteLanguage, setSiteLanguage } from '../../../i18n/googleTranslate.js';
 import { EmailChange, PasswordChange, PhoneChange, Section } from '../../../components/account/SecurityForms.jsx';
 import NotificationPrefs from '../../../components/account/NotificationPrefs.jsx';
 import DevicesList from '../../../components/account/DevicesList.jsx';
@@ -26,7 +26,7 @@ export default function SettingsPage() {
       <div className="grid gap-6 xl:grid-cols-2">
         <Section icon={Globe} title={t('settings.langCurrency')} desc={t('settings.langCurrencyDesc')}>
           <div className="grid gap-3 sm:grid-cols-2">
-            <Select label={t('common.language')} value={user?.preferences?.language || 'en'} onChange={(e) => save({ language: e.target.value })} options={LANGUAGES.map((l) => ({ value: l.code, label: `${l.native} (${l.label})` }))} />
+          <Select label={t('common.language')} value={getSiteLanguage()} onChange={(e) => setSiteLanguage(e.target.value)} options={SITE_LANGUAGES.map((l) => ({ value: l.code, label: l.label }))} />  
             <Select label={t('settings.preferredCurrency')} value={user?.preferences?.currency || 'USD'} onChange={(e) => save({ currency: e.target.value })} options={currencyOptions} />
           </div>
         </Section>

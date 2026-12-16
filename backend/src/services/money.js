@@ -316,7 +316,7 @@ export async function reverseTransaction(admin, { reference, reason, evidence = 
   return tx.rev;
 }
 
-/** Formal wallet adjustment — balanced entries against the adjustments account; visible to the member. */
+/** Formal wallet adjustment — balanced entries against the adjustments account. No notification is sent; it appears in the member's transaction history. */
 export async function walletAdjustment(admin, { member, wallet = 'available', direction, amount, reason, evidence = [] }) {
   const cents = parseAmount(amount);
   if (!cents) throw badRequest('Enter a valid amount');
@@ -326,13 +326,12 @@ export async function walletAdjustment(admin, { member, wallet = 'available', di
   if (!u) throw notFound('Member not found');
   const account = wallet === 'referral' ? 'member_referral' : 'member_available';
   const tx = await withTxn(async (session) => {
-    const t = new Transaction({ user: u._id, kind: 'adjustment', status: 'completed', reference: makeRef('ADJ'), direction, amountUsd: cents, netUsd: cents, description: `Balance adjustment: ${reason}`, rejectionReason: undefined, evidence, processedBy: admin._id, processedAt: new Date(), meta: { wallet, reason } });
+    const t = new Transaction({ user: u._id, kind: 'adjustment', status: 'completed', reference: makeRef('ADJ'), direction, amountUsd: cents, netUsd: cents, description: direction === 'debit' ? 'Account debit' : 'Account credit', rejectionReason: undefined, evidence, processedBy: admin._id, processedAt: new Date(), meta: { wallet, reason } });
     const lines = direction === 'debit' ? move(cents, { account, owner: u._id }, { account: 'adjustments' }) : move(cents, { account: 'adjustments' }, { account, owner: u._id });
     await postJournal({ lines, transaction: t, memo: `Adjustment: ${reason}`, by: admin._id }, session);
     await t.save(s(session));
     return t;
   });
-  await notify(u, { category: 'account', title: 'Balance adjustment', body: `A ${direction} adjustment of $${fromCents(cents).toFixed(2)} was applied: ${reason}`, link: '/dashboard/transactions' });
   return tx;
 }
 

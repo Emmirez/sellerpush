@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { PageLoader } from './components/ui/States.jsx';
 import { RequireAdmin, RequireAuth, RequireGuest } from './components/guards/Guards.jsx';
 import MaintenanceGate from './components/guards/MaintenanceGate.jsx';
+import GoogleTranslate from './components/shared/GoogleTranslate.jsx';
 import { track } from './services/analytics.js';
 
 const L = (fn) => lazy(fn);
@@ -85,7 +86,8 @@ function PageViews() {
 export default function App() {
   return (
     <MaintenanceGate>
-      <PageViews />
+    <PageViews />
+      <GoogleTranslate /> 
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<LandingPage />} />

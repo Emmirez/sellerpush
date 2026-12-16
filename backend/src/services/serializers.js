@@ -19,6 +19,7 @@ export function txOut(t, { admin = false } = {}) {
   };
   if (admin) Object.assign(out, { destination: o.destination, highValueReview: o.highValueReview, journalIds: o.journalIds });
   else if (o.destination) out.meta.destinationSummary = Object.values(o.destination).join(' · ').slice(0, 80);
+  if (!admin && o.kind === 'adjustment') delete out.meta.reason; // the admin's reason stays internal
   return out;
 }
 

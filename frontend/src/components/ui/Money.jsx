@@ -12,7 +12,7 @@ export default function Money({ usd, className = '', localClassName = '', stacke
   const localVal = toLocal(n);
   const showLocal = local !== 'USD';
   return (
-    <span className={cn('num', stacked ? 'flex flex-col' : 'inline-flex flex-wrap items-baseline gap-x-2', className)}>
+    <span translate="no" className={cn('num notranslate', stacked ? 'flex flex-col' : 'inline-flex flex-wrap items-baseline gap-x-2', className)}>
       <span>{sign}{fmt(n, 'USD', { compact })}</span>
       {showLocal && (
         <span className={cn('text-[0.72em] font-semibold text-sand-400', localClassName)}>

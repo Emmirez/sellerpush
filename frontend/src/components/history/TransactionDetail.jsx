@@ -14,7 +14,7 @@ import { api } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { useToast } from '../../context/ToastContext.jsx';
 import { formatDate, formatDateTime, formatPct } from '../../utils/format.js';
-import { kindLabel } from '../money/txMeta.js';
+import { kindLabel, txTitle } from '../money/txMeta.js';
 
 /** Side panel with full transaction / investment details (spec §24). No public links. */
 export default function TransactionDetail({ id, kind, onClose, onChanged }) {
@@ -51,7 +51,7 @@ export default function TransactionDetail({ id, kind, onClose, onChanged }) {
           {r && (
             <>
               <div className="rounded-3xl border border-gold-500/20 bg-ink-800 p-5 text-center">
-                <p className="text-sm text-sand-400">{isInv ? r.campaignName : r.description || kindLabel(r.kind)}</p>
+                <p className="text-sm text-sand-400">{isInv ? r.campaignName : txTitle(r)}</p>
                 <p className="mt-1 font-display text-4xl font-bold"><Money usd={isInv ? r.principal : r.amountUsd} stacked localClassName="text-base" /></p>
                 <div className="mt-2 flex items-center justify-center gap-2"><StatusBadge status={r.status} /></div>
                 <div className="mt-2 flex items-center justify-center gap-1 font-mono text-xs text-sand-400">{r.reference}<CopyButton text={r.reference} /></div>
@@ -80,7 +80,7 @@ export default function TransactionDetail({ id, kind, onClose, onChanged }) {
                   </>
                 ) : (
                   <>
-                    <KV label={t('history.type')}>{kindLabel(r.kind)}</KV>
+                    <KV label={t('history.type')}>{kindLabel(r.kind, r.direction)}</KV>
                     <KV label={t('history.dateTime')}>{formatDateTime(r.createdAt, lang)}</KV>
                     <KV label={t('history.originalAmount')}>{r.originalAmount != null ? `${Number(r.originalAmount).toLocaleString()} ${r.originalCurrency}` : '—'}</KV>
                     <KV label={t('history.usdEquivalent')}><Money usd={r.amountUsd} /></KV>

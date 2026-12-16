@@ -80,10 +80,10 @@ export default function AdminLedger() {
         ]} />
       )}
       <AdminActionModal open={modal === 'adjust'} onClose={() => setModal(null)} title="Formal wallet adjustment" requirePassword endpoint="/admin/adjustments" onDone={() => setRk((k) => k + 1)}
-        description="Posts balanced ledger entries and is visible to the member. Balances can never be edited directly."
-        fields={[{ key: 'member', label: 'Member (username, email or SellerPush ID)', required: true }, { key: 'wallet', label: 'Wallet', type: 'select', options: [{ value: 'available', label: 'Available' }, { value: 'referral', label: 'Referral' }], default: 'available' },
+        description="Posts balanced ledger entries. The member is not notified, but the adjustment appears in their transaction history. Balances can never be edited directly."
+        fields={[{ key: 'member', label: 'Member', type: 'member', required: true }, { key: 'wallet', label: 'Wallet', type: 'select', options: [{ value: 'available', label: 'Available' }, { value: 'referral', label: 'Referral' }], default: 'available' },
           { key: 'direction', label: 'Direction', type: 'select', options: [{ value: 'credit', label: 'Credit' }, { value: 'debit', label: 'Debit' }], default: 'credit' }, { key: 'amount', label: 'Amount (USD)', type: 'number', required: true },
-          { key: 'reason', label: 'Reason (shown to member)', type: 'textarea', required: true }, { key: 'evidence', label: 'Evidence', type: 'files' }]} />
+          { key: 'reason', label: 'Reason (internal, not shown to member)', type: 'textarea', required: true }, { key: 'evidence', label: 'Evidence', type: 'files' }]} />
       <AdminActionModal open={modal === 'reverse'} onClose={() => setModal(null)} title="Reverse a completed transaction" danger requirePassword endpoint="/admin/reversals" onDone={() => setRk((k) => k + 1)}
         description="Super Admin only. Creates mirror double-entry records; the original transaction is preserved. Affected members are notified in-app."
         fields={[{ key: 'reference', label: 'Transaction reference', required: true }, { key: 'reason', label: 'Reason', type: 'textarea', required: true }, { key: 'evidence', label: 'Evidence', type: 'files' }]} />

@@ -1078,7 +1078,12 @@ export default {
     "debitedFromYou": "Debited from you",
     "send": "Send"
   },
-  "kind": {
+    "kind": {
+    "credit": "Credit",
+    "debit": "Debit",
+    "accountCredit": "Account credit",
+    "accountDebit": "Account debit",
+    "creditDebit": "Credit / debit",
     "deposit": "Deposit",
     "withdrawal": "Withdrawal",
     "investment": "Investment",

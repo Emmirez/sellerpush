@@ -7,7 +7,7 @@ import Money from '../../ui/Money.jsx';
 import StatusBadge from '../../ui/StatusBadge.jsx';
 import { EmptyState } from '../../ui/States.jsx';
 import { formatDateTime } from '../../../utils/format.js';
-import { kindLabel, signedAmount } from '../../money/txMeta.js';
+import { signedAmount, txTitle } from '../../money/txMeta.js';
 
 export default function RecentTransactions({ items = [] }) {
   const { t, i18n } = useTranslation();
@@ -19,7 +19,7 @@ export default function RecentTransactions({ items = [] }) {
             <li key={tx._id} className="flex items-center gap-3 py-3">
               <TxIcon kind={tx.kind} />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold">{tx.description || kindLabel(tx.kind)}</p>
+                <p className="truncate text-sm font-bold">{txTitle(tx)}</p>
                 <p className="text-xs text-sand-500">{formatDateTime(tx.createdAt, i18n.language)}</p>
               </div>
               <div className="text-end">

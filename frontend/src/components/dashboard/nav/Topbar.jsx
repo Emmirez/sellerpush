@@ -26,7 +26,7 @@ export default function Topbar({ title, onMenu, unread = 0 }) {
         <div className="lg:hidden"><Logo to="/dashboard" size="sm" /></div>
         <h1 className="hidden font-display text-xl font-bold lg:block">{title}</h1>
         <div className="ms-auto flex items-center gap-2">
-          <div className="hidden sm:block"><LanguageSwitcher compact /></div>
+          <LanguageSwitcher compact />
           <Link to="/dashboard/notifications" className="relative rounded-full border border-white/10 p-2.5 hover:border-gold-500/40" aria-label={t('nav.notifications')}>
             <Bell className="h-5 w-5" />
             {unread > 0 && <span className="absolute -end-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-gold-500 px-1 text-[10px] font-extrabold text-ink-900">{unread > 99 ? '99+' : unread}</span>}
