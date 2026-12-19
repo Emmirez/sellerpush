@@ -1,5 +1,8 @@
 {
-  "rewrites": [{ "source": "/((?!assets/|logo.png|Herovideo.png|manifest.webmanifest|sw.js|robots.txt|videos/).*)", "destination": "/index.html" }],
+    "rewrites": [
+    { "source": "/c/:id", "destination": "https://api.sellerpushapp.co/c/:id" },
+    { "source": "/((?!assets/|logo.png|Herovideo.png|manifest.webmanifest|sw.js|robots.txt|videos/|c/).*)", "destination": "/index.html" }
+  ],
   "redirects": [
     { "source": "/:path*", "has": [{ "type": "host", "value": "www.sellerpushapp.co" }], "destination": "https://sellerpushapp.co/:path*", "permanent": true }
   ],

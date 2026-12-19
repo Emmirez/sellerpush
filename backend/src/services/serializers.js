@@ -34,7 +34,7 @@ export function investmentOut(i) {
   };
 }
 
-const CENT_FIELDS = ['minInvestment', 'maxInvestment', 'fundingTarget', 'maxFunding', 'perMemberLimit', 'raised'];
+const CENT_FIELDS = ['minInvestment', 'maxInvestment', 'fundingTarget', 'maxFunding', 'perMemberLimit', 'raised', 'sellingPrice', 'retailPrice'];
 export function campaignOut(c, extra = {}) {
   const o = c.toObject ? c.toObject() : c;
   const out = { ...o };

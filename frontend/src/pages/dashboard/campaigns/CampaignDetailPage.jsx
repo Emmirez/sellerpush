@@ -12,6 +12,9 @@ import InvestModal from '../../../components/campaigns/InvestModal.jsx';
 import { fundingPct, totalReturnPct } from '../../../components/campaigns/campaignMath.js';
 import { formatDate, formatPct } from '../../../utils/format.js';
 import { categoryLabel } from '../../../i18n/content.js';
+import ProductFacts from '../../../components/campaigns/ProductFacts.jsx';
+import ShareCampaignButton, { campaignShareUrl } from '../../../components/campaigns/ShareCampaignButton.jsx';
+import ShareButtons from '../../../components/shared/ShareButtons.jsx';
 
 export default function CampaignDetailPage() {
   const { id } = useParams();
@@ -48,9 +51,11 @@ const displayedRaised =
                 <div className="absolute inset-0 bg-gradient-to-t from-ink-900 to-transparent" />
                 <div className="absolute bottom-0 p-6">
                   <div className="flex gap-2"><StatusBadge status={c.status} /><span className="chip bg-gold-500 text-ink-900">{categoryLabel(c.category?.name, t)}</span></div>
-                  <h1 className="mt-2 text-4xl font-extrabold sm:text-5xl">{c.name}</h1>
+                                <h1 className="mt-2 text-4xl font-extrabold sm:text-5xl">{c.name}</h1>
                 </div>
+                <ShareCampaignButton campaign={c} label className="absolute end-4 top-4 flex items-center gap-2 rounded-full bg-ink-900/80 px-4 py-2 text-sm font-bold text-gold-300 backdrop-blur hover:bg-ink-900" /> 
               </div>
+                            <ProductFacts campaign={c} variant="panel" />
               <section className="card card-pad"><h2 className="text-2xl font-bold">{t('campaign.about')}</h2><p className="mt-2 whitespace-pre-line text-sand-300">{c.description}</p></section>
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="card card-pad"><Globe2 className="h-5 w-5 text-gold-400" /><p className="mt-2 text-xs text-sand-500">{t('campaign.targetMarket')}</p><p className="font-bold">{c.targetMarket}</p></div>
@@ -88,6 +93,11 @@ const displayedRaised =
                   {data.myInvestments.map((inv) => <KV key={inv._id} label={<span className="font-mono text-xs">{inv.reference}</span>}><Money usd={inv.principal} /> <StatusBadge status={inv.status} /></KV>)}
                 </div>
               )}
+                       <div className="card card-pad">
+                <p className="mb-1 font-bold">{t('campaign.share')}</p>
+                <p className="mb-3 text-xs text-sand-500">{t('campaign.shareNote')}</p>
+                <ShareButtons url={campaignShareUrl(c._id)} text={t('campaign.shareText', { name: c.name })} />
+              </div>
             </aside>
           </div>
         )}

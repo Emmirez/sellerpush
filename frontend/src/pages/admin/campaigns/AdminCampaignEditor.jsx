@@ -11,6 +11,7 @@ import { toDateInput } from '../../../utils/format.js';
 
 const EMPTY = {
   name: '', category: '', description: '', targetMarket: '', marketDemand: '', salesHistory: '', image: '',
+  sellingPrice: '', retailPrice: '', units: '', 
   minInvestment: '', maxInvestment: '', fundingTarget: '', maxFunding: '', startDate: '', closingDate: '', durationDays: '',
   returnPct: '', returnType: 'flat', compounding: false, eligibleCurrencies: 'USD', perMemberLimit: '',
   refundIfTargetMissed: true, extensionAllowed: false, maxExtensionDays: '', riskDisclosure: '', agreementTemplate: '', changeReason: '', fundedPercentOverride: '', acceptInvestments: true,
@@ -34,7 +35,7 @@ export default function AdminCampaignEditor() {
   useEffect(() => {
     const c = existing.data?.campaign;
     if (!c) { if (!id) setF((x) => ({ ...x, agreementTemplate: meta.data?.defaultAgreement || x.agreementTemplate, riskDisclosure: meta.data?.defaultRisk || x.riskDisclosure })); return; }
-    setF({ ...EMPTY, ...c, category: c.category?._id || c.category, startDate: toDateInput(c.startDate), closingDate: toDateInput(c.closingDate), eligibleCurrencies: (c.eligibleCurrencies || []).join(', '), changeReason: '', fundedPercentOverride: c.fundedPercentOverride ?? '', acceptInvestments: c.acceptInvestments !== false,
+    setF({ ...EMPTY, ...c, sellingPrice: c.sellingPrice ?? '', retailPrice: c.retailPrice ?? '', units: c.units ?? '', category: c.category?._id || c.category, startDate: toDateInput(c.startDate), closingDate: toDateInput(c.closingDate), eligibleCurrencies: (c.eligibleCurrencies || []).join(', '), changeReason: '', fundedPercentOverride: c.fundedPercentOverride ?? '', acceptInvestments: c.acceptInvestments !== false,
 });
   }, [existing.data, meta.data, id]);
 
@@ -46,6 +47,7 @@ export default function AdminCampaignEditor() {
     try {
       const body = { ...f, eligibleCurrencies: f.eligibleCurrencies.split(',').map((s) => s.trim().toUpperCase()).filter(Boolean) };
       ['minInvestment', 'maxInvestment', 'fundingTarget', 'maxFunding', 'durationDays', 'returnPct', 'perMemberLimit', 'maxExtensionDays'].forEach((k) => { body[k] = body[k] === '' ? undefined : Number(body[k]); });
+      ['sellingPrice', 'retailPrice', 'units'].forEach((k) => { body[k] = body[k] === '' || body[k] == null ? null : Number(body[k]); });
       body.fundedPercentOverride = f.fundedPercentOverride === '' || f.fundedPercentOverride == null
     ? null
     : Number(f.fundedPercentOverride);
@@ -83,6 +85,11 @@ export default function AdminCampaignEditor() {
             <Select label="Category" value={f.category} onChange={set('category')} placeholder="Select" options={(meta.data?.categories || []).map((c) => ({ value: c._id, label: c.name }))} />
             <Textarea label="Description" value={f.description} onChange={set('description')} />
             <div className="grid gap-3 sm:grid-cols-2"><Input label="Target market" value={f.targetMarket} onChange={set('targetMarket')} /><Input label="Market demand" value={f.marketDemand} onChange={set('marketDemand')} /></div>
+              <div className="grid gap-3 sm:grid-cols-3">
+              <Input label="Selling price (USD)" value={f.sellingPrice} onChange={num('sellingPrice')} hint="What it sells for, e.g. on Amazon" />
+              <Input label="Retail price (USD)" value={f.retailPrice} onChange={num('retailPrice')} hint="Optional RRP, shown crossed out if higher" />
+              <Input label="Units in batch" value={f.units} onChange={(e) => setF({ ...f, units: e.target.value.replace(/\D/g, '') })} hint="e.g. 2400" />
+            </div>
             <Textarea label="Sales history (evidence-based)" value={f.salesHistory} onChange={set('salesHistory')} />
             <div className="flex items-center gap-3">
               {(img || f.image) && <img src={img ? URL.createObjectURL(img) : f.image} alt="" className="h-16 w-24 rounded-xl object-cover" />}

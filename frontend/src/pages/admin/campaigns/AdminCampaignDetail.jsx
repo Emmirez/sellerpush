@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Layers } from 'lucide-react';
 import { api } from '../../../api/client.js';
 import { useApi } from '../../../hooks/useApi.js';
-import { PageHeader, Tabs } from '../../../components/ui/Misc.jsx';
+import { CopyButton, PageHeader, Tabs } from '../../../components/ui/Misc.jsx';
 import { AsyncBlock } from '../../../components/ui/States.jsx';
 import StatusBadge from '../../../components/ui/StatusBadge.jsx';
 import AdminTable from '../../../components/admin/AdminTable.jsx';
@@ -25,7 +25,7 @@ export default function AdminCampaignDetail() {
       <AsyncBlock loading={loading} error={error} onRetry={reload} empty={!c}>
         {c && (
           <>
-            <PageHeader icon={Layers} title={c.name} subtitle={c.category?.name} actions={<StatusBadge status={c.status} />} />
+          <PageHeader icon={Layers} title={c.name} subtitle={c.category?.name} actions={<><CopyButton text={`${window.location.origin}/c/${c._id}`} label="Copy share link" className="btn-outline btn-sm" /><StatusBadge status={c.status} /></>} />  
             <Tabs className="mb-5 w-fit" value={tab} onChange={setTab} tabs={[{ value: 'overview', label: 'Overview' }, { value: 'investors', label: 'Investors' }, { value: 'accounting', label: 'Accounting' }, { value: 'performance', label: 'Performance' }, { value: 'settlements', label: 'Settlements' }, { value: 'history', label: 'History' }]} />
             {tab === 'overview' && <CampaignActions campaign={c} onChanged={reload} />}
             {tab === 'investors' && (

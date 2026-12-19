@@ -19,6 +19,7 @@ const campaignSchema = new Schema({
   name: { type: String, required: true },
   category: { type: oid, ref: 'Category' },
   description: String, targetMarket: String, marketDemand: String, salesHistory: String, image: String,
+  sellingPrice: Number, retailPrice: Number, units: Number, // product facts shown to members (prices in cents)
   minInvestment: Number, maxInvestment: Number, fundingTarget: Number, maxFunding: Number, perMemberLimit: Number, // cents
   startDate: Date, closingDate: Date, durationDays: Number,
   returnPct: Number, returnType: { type: String, enum: ['flat', 'daily'], default: 'flat' }, compounding: { type: Boolean, default: false },

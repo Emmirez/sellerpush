@@ -8,6 +8,7 @@ import { config } from './config/env.js';
 import { loadUser } from './middleware/auth.js';
 import { errorHandler, maintenanceGate, metrics, notFoundHandler, requireAppHeader } from './middleware/common.js';
 import apiRoutes from './routes/index.js';
+import shareRoutes from './routes/share.js';
 
 export function createApp() {
   const app = express();
@@ -39,6 +40,8 @@ export function createApp() {
   app.use(['/api/v1/auth/login', '/api/v1/auth/register', '/api/v1/auth/forgot-password', '/api/v1/auth/reset-password', '/api/v1/auth/verify-email', '/api/v1/auth/verify-device'], authLimiter);
 
   app.use('/api/v1', requireAppHeader, loadUser, maintenanceGate, apiRoutes);
+  // Share links (https://sellerpushapp.co/c/<id>, proxied by Vercel) — preview card for WhatsApp etc.
+  app.use(shareRoutes);
   app.use(notFoundHandler);
   app.use(errorHandler);
   return app;

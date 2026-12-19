@@ -353,7 +353,17 @@ export default {
     "opens": "Opens",
     "closesLabel": "Closes",
     "eligibleCurrencies": "Eligible currencies",
-    "yourPositions": "Your positions"
+    "yourPositions": "Your positions",
+    "productDetails": "Product details",
+    "sellingPrice": "Selling price",
+    "retailPrice": "Retail price",
+    "batchSize": "Batch size",
+    "units": "{{formatted}} units",
+    "left": "Still open",
+    "share": "Share campaign",
+    "shareText": "Take a look at this push campaign on SellerPush: {{name}}",
+    "shareNote": "Anyone with the link sees a preview; they sign in to view the campaign.",
+    "linkCopied": "Link copied"
   },
   "money": {
     "addFundsTitle": "Add funds",

@@ -19,6 +19,18 @@ function parseBody(b) {
   ['name', 'description', 'targetMarket', 'marketDemand', 'salesHistory', 'image', 'riskDisclosure', 'agreementTemplate', 'returnType'].forEach((k) => { if (b[k] !== undefined) out[k] = typeof b[k] === 'string' ? b[k].trim() : b[k]; });
   if (b.category) out.category = b.category;
   ['minInvestment', 'maxInvestment', 'fundingTarget', 'maxFunding', 'perMemberLimit'].forEach((k) => { if (b[k] !== undefined && b[k] !== null && b[k] !== '') out[k] = toCents(b[k]); });
+  // Optional product facts: empty clears the value.
+  ['sellingPrice', 'retailPrice'].forEach((k) => {
+    if (b[k] === undefined) return;
+    if (b[k] === null || b[k] === '' || b[k] === 'null') { out[k] = null; return; }
+    if (!(Number(b[k]) > 0)) throw badRequest('Prices must be greater than 0');
+    out[k] = toCents(b[k]);
+  });
+  if (b.units !== undefined) {
+    if (b.units === null || b.units === '' || b.units === 'null') out.units = null;
+    else if (!Number.isInteger(Number(b.units)) || Number(b.units) <= 0) throw badRequest('Units must be a whole number above 0');
+    else out.units = Number(b.units);
+  }
   if (b.fundedPercentOverride !== undefined) {
   const value = b.fundedPercentOverride;
 
