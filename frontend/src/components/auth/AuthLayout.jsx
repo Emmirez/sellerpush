@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { BookOpenCheck, ShieldCheck, Globe2 } from 'lucide-react';
 import Header from '../landing/Header.jsx';
 import Footer from '../landing/Footer.jsx';
+import { TelegramLink } from '../shared/Telegram.jsx';
 
 /**
  * Shared layout for sign-in, register, forgot/reset password and email verification.
@@ -56,7 +57,8 @@ export default function AuthLayout({ title, subtitle, icon: Icon, children, foot
                   </div>
                 )}
                 {children}
-                {footer && <div className="mt-8 text-center text-sm text-sand-400">{footer}</div>}
+                               {footer && <div className="mt-8 text-center text-sm text-sand-400">{footer}</div>}
+                <div className="mt-6 flex justify-center"><TelegramLink /></div> 
               </div>
             </div>
           </motion.div>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { TelegramLink } from '../shared/Telegram.jsx';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Mail, ShieldAlert } from 'lucide-react';
@@ -51,6 +52,7 @@ export default function Footer({ content: contentProp, categories: categoriesPro
             <p className="mt-2 text-sm font-bold tracking-[0.25em] text-gold-400">{t('common.tagline').toUpperCase()}</p>
             <p className="mt-4 max-w-sm text-sm text-sand-400">{content?.about}</p>
             {content?.email && <a href={`mailto:${content.email}`} className="mt-4 inline-flex items-center gap-2 text-sm text-sand-300 hover:text-gold-300"><Mail className="h-4 w-4" />{content.email}</a>}
+                        <div className="mt-3"><TelegramLink /></div>
           </div>
           <div>
             <h4 className="text-lg font-bold">{t('content.footer.platform')}</h4>

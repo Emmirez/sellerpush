@@ -4,6 +4,7 @@ import { PageLoader } from './components/ui/States.jsx';
 import { RequireAdmin, RequireAuth, RequireGuest } from './components/guards/Guards.jsx';
 import MaintenanceGate from './components/guards/MaintenanceGate.jsx';
 import GoogleTranslate from './components/shared/GoogleTranslate.jsx';
+import TelegramButton from './components/shared/Telegram.jsx';
 import { track } from './services/analytics.js';
 
 const L = (fn) => lazy(fn);
@@ -87,7 +88,8 @@ export default function App() {
   return (
     <MaintenanceGate>
     <PageViews />
-      <GoogleTranslate /> 
+    <GoogleTranslate />
+      <TelegramButton /> 
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<LandingPage />} />

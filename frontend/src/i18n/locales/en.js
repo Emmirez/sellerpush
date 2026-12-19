@@ -1572,6 +1572,9 @@ export default {
     "download": "Download failed",
     "generic": "Something went wrong"
   },
+   "telegram": {
+    "join": "Join our Telegram"
+  },
   "maintenance": {
     "title": "Scheduled maintenance",
     "text": "SellerPush is being upgraded. Your funds and records are safe. Please check back soon."
