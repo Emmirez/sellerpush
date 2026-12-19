@@ -363,7 +363,11 @@ export default {
     "share": "Share campaign",
     "shareText": "Take a look at this push campaign on SellerPush: {{name}}",
     "shareNote": "Anyone with the link sees a preview; they sign in to view the campaign.",
-    "linkCopied": "Link copied"
+    "linkCopied": "Link copied",
+    "available": "Available",
+    "availableOf": "{{available}} / {{total}} units available",
+    "availableOnly": "{{available}} units available",
+    "asOf": "as of {{date}}"
   },
   "money": {
     "addFundsTitle": "Add funds",

@@ -6,6 +6,7 @@ import { Referral, ReferralBonus, Subscription } from '../models/growth.js';
 import { AnalyticsEvent } from '../models/system.js';
 import * as svc from '../services/campaigns.js';
 import { campaignOut, investmentOut, txOut } from '../services/serializers.js';
+import { CampaignMetric } from '../models/campaignMetric.js';
 import { getSetting } from '../services/settings.js';
 import { notFound } from '../utils/errors.js';
 import { fromCents, toCents } from '../utils/money.js';
@@ -14,9 +15,25 @@ import { clientIp, paginate, searchRegex } from '../utils/helpers.js';
 
 const VISIBLE = ['published', 'fully_subscribed', 'paused', 'completed'];
 
+/** Units in stock from each campaign's latest inventory report (admin-entered stock snapshots). */
+async function latestStock(ids) {
+  if (!ids.length) return {};
+  const rows = await CampaignMetric.aggregate([
+    { $match: { campaign: { $in: ids }, kind: 'inventory', 'data.onHand': { $ne: null } } },
+    { $sort: { date: -1 } },
+    { $group: { _id: '$campaign', onHand: { $first: '$data.onHand' }, date: { $first: '$date' } } },
+  ]);
+  return Object.fromEntries(rows.map((r) => [String(r._id), r]));
+}
+
 async function decorate(rows, userId) {
-  const watched = new Set((await Watch.find({ user: userId, campaign: { $in: rows.map((r) => r._id) } }).distinct('campaign')).map(String));
-  return rows.map((c) => campaignOut(c, { watched: watched.has(String(c._id)) }));
+  const ids = rows.map((r) => r._id);
+  const [watchedIds, stock] = await Promise.all([Watch.find({ user: userId, campaign: { $in: ids } }).distinct('campaign'), latestStock(ids)]);
+  const watched = new Set(watchedIds.map(String));
+  return rows.map((c) => {
+    const s = stock[String(c._id)];
+    return campaignOut(c, { watched: watched.has(String(c._id)), availableUnits: s ? Number(s.onHand) : null, availableAsOf: s?.date || null });
+  });
 }
 
 export async function meta(req, res) {
